@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Underline, il simulatore della metro di Roma</title>
+<meta name="description" content="Sotto Roma c'è un'altra città. Underline è un simulatore della metropolitana di Roma: guida i treni, gira le stazioni a piedi, scendi dalla strada al binario.">
+<meta name="theme-color" content="#1c1d1c">
+<meta property="og:title" content="Underline, il simulatore della metro di Roma">
+<meta property="og:description" content="Sotto Roma c'è un'altra città.">
+<meta property="og:image" content="https://conaeduardo4-cmyk.github.io/underline/img/copertina.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icona.svg" type="image/svg+xml">
+<link rel="preload" href="font/t600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="salta" href="#linea">Vai al contenuto</a>
+
+<header class="testa">
+  <a href="#top" aria-label="Underline, torna su"><img src="img/logo.svg" alt="Underline" width="164" height="37"></a>
+  <nav aria-label="Pagina">
+    <a href="#linea">La linea</a>
+    <a href="#video" data-se="trailer" hidden>Video</a>
+    <a href="#scarica" class="forte">Scarica</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="discesa" id="discesa" aria-label="Dalla strada al treno">
+    <div class="fermo">
+      <canvas id="film" role="img" aria-label="La discesa dalla strada al binario della stazione Re di Roma, registrata nel gioco"></canvas>
+      <div class="titolo" id="titolo">
+        <h1>Sotto Roma c'è un'altra città.</h1>
+        <p>Underline è un simulatore della metropolitana di Roma. Scorri per scendere.</p>
+      </div>
+      <p class="arrivo" id="arrivo">Il treno è già al binario.</p>
+    </div>
+  </section>
+
+  <section class="linea" id="linea" aria-labelledby="t-linea">
+    <div class="riga">
+      <h2 id="t-linea">Le gallerie scendono dove scendono davvero</h2>
+      <p>Curve e fermate vengono dalla mappa, le quote dal terreno. Scegli una fermata e guarda quanto si va sotto.</p>
+    </div>
+    <div class="scelta" role="group" aria-label="Linea">
+      <button type="button" data-linea="A" aria-pressed="true"><b>A</b> Anagnina - Battistini</button>
+      <button type="button" data-linea="B" aria-pressed="false"><b>B</b> Termini - Jonio</button>
+    </div>
+    <div class="profilo" id="profilo">
+      <svg id="sezione" aria-hidden="true"></svg>
+      <input type="range" id="fermata" min="0" max="26" value="19" aria-label="Fermata">
+    </div>
+    <div class="riga tabella">
+      <canvas id="led" aria-hidden="true"></canvas>
+      <p id="dove" aria-live="polite"></p>
+    </div>
+    <p class="riga nota">Profondità arrotondate. Dove non esistono dati pubblici sono stimate. La scala verticale è ingrandita.</p>
+  </section>
+
+  <section class="scena">
+    <picture><img src="img/cabina.webp" alt="Dalla cabina di guida il treno esce dalla galleria sul ponte" loading="lazy" width="1920" height="1080"></picture>
+    <div class="riga">
+      <h2>Dopo Flaminio, la luce</h2>
+      <p>Hai la leva, i freni, le porte una per una e i limiti da rispettare. La linea A la guidi tutta, in entrambe le direzioni. E quando esci sul Tevere, per qualche secondo è giorno.</p>
+    </div>
+  </section>
+
+  <section class="coppia">
+    <figure>
+      <img src="img/banchina.webp" alt="Un treno entra in stazione a Spagna mentre i passeggeri aspettano" loading="lazy" width="1600" height="900">
+      <figcaption>Aspetta il treno come tutti gli altri. Scendi dalla strada, passa i tornelli, trova il posto giusto in banchina.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/salone.webp" alt="L'interno del treno con i passeggeri seduti" loading="lazy" width="1344" height="900">
+      <figcaption>Oppure siediti e lasciati portare.</figcaption>
+    </figure>
+  </section>
+
+  <section class="video" id="video" data-se="trailer" hidden>
+    <div class="riga"><h2>Il trailer</h2><p>È tutto registrato dentro il gioco.</p></div>
+    <div class="schermo" id="schermo"></div>
+  </section>
+
+  <section class="scarica" id="scarica" aria-labelledby="t-scarica">
+    <div class="riga">
+      <div>
+        <h2 id="t-scarica">Scarica Underline</h2>
+        <p id="stato">Controllo l'ultima versione…</p>
+        <p><a class="tasto" id="tasto" hidden>Scarica per Windows</a></p>
+        <p class="nota">Gratis. Windows 10 o 11 a 64 bit, con una scheda video dedicata. È un file solo: non si installa, lo apri e parte.</p>
+      </div>
+      <div class="aiuti">
+        <details id="note" hidden><summary>Cosa cambia in questa versione</summary><div id="novita"></div></details>
+        <details><summary>Windows dice "PC protetto"</summary><p>Succede perché il gioco non ha una firma digitale a pagamento. Premi <b>Ulteriori informazioni</b>, poi <b>Esegui comunque</b>. Scaricalo solo da questa pagina.</p></details>
+        <details><summary>Va a scatti o non si apre</summary><p>In Impostazioni abbassa la qualità grafica. Se non si apre proprio, aggiorna i driver della scheda video: il gioco usa Vulkan.</p></details>
+        <details><summary>Come si aggiorna</summary><p>Quando esce una versione nuova te lo dice il menu del gioco. Scarichi il file nuovo e cancelli quello vecchio: impostazioni e registro delle corse restano.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="riga">
+    <p>Fatto da Darkk!<span id="link"></span></p>
+    <p class="nota">Progetto indipendente, non affiliato ad ATAC o a Roma Capitale. Mappa: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Terreno: Copernicus DEM. Passeggeri: Microsoft Rocketbox. Motore: Godot Engine.</p>
+  </div>
+</footer>
+<script src="config.js"></script>
+<script src="dati.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
